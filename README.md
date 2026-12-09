@@ -1,3 +1,7 @@
+# A Simple Cheatsheet for Diablo 2 Resurrected
+
+I was sick of needing to pullup three or four webpages to find basic information about runes, breakpoints, and base item tiers. The scope of this is limited for now to what *I* wanted the tool to do, but if you have requests please open an Issue and I can take a look at adding it!
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
