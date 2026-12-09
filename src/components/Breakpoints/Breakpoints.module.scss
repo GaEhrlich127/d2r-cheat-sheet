@@ -1,0 +1,22 @@
+.container {
+  width: 80%;
+
+  .tableContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    .tableCard {
+      margin: 8px;
+      width: 410px;
+      max-width: 410px;
+
+      .tableCardTitle {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        padding: 8px 0;
+      }
+    }
+    
+  }
+}

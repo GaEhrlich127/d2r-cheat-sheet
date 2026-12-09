@@ -1,0 +1,120 @@
+// Rune images are 28px; an exact 2x keeps the pixel art crisp
+$square-size: 56px;
+
+$countess-color: #1677ff;
+$hellforge-color: #fa8c16;
+
+// One row per difficulty; 3 rows must stay clear of the rune name at the bottom
+$badge-row-height: 11px;
+
+// Badges lighten for Normal and darken for Hell so N / NM / H stay distinguishable
+$badge-shade-step: 40%;
+
+$text-outline:
+  -1px -1px 0 #000,
+  1px -1px 0 #000,
+  -1px 1px 0 #000,
+  1px 1px 0 #000;
+
+.container {
+  .grid {
+    // Shrink to the width of the full rows so the edge rows line up with them
+    width: fit-content;
+  }
+
+  .square {
+    position: relative;
+    width: $square-size;
+    height: $square-size;
+    border-radius: 4px;
+    background: center / cover no-repeat;
+    image-rendering: pixelated;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .name {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    padding-bottom: 3px;
+    text-shadow: $text-outline;
+  }
+
+  .countess {
+    --highlight-color: #{$countess-color};
+  }
+
+  .hellforge {
+    --highlight-color: #{$hellforge-color};
+  }
+
+  .badges {
+    position: absolute;
+    top: 2px;
+    display: grid;
+    grid-template-rows: repeat(3, $badge-row-height);
+    row-gap: 1px;
+
+    &.countess {
+      left: 2px;
+      justify-items: start;
+    }
+
+    &.hellforge {
+      right: 2px;
+      justify-items: end;
+    }
+  }
+
+  .badge {
+    padding: 0 2px;
+    border-radius: 2px;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: $badge-row-height;
+    text-shadow: $text-outline;
+
+    &.normal {
+      background: color-mix(in srgb, var(--highlight-color), #fff $badge-shade-step);
+    }
+
+    &.nightmare {
+      background: var(--highlight-color);
+    }
+
+    &.hell {
+      background: color-mix(in srgb, var(--highlight-color), #000 $badge-shade-step);
+    }
+  }
+
+  .swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--highlight-color);
+  }
+
+  .selectors {
+    display: flex;
+    width: 100%;
+    gap: 20%;
+    margin-bottom: 20px;
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start0;
+      gap: 4px;
+      width: 40%;
+    }
+
+    .select {
+      width: 100%;
+    }
+  }
+}

@@ -1,26 +1,27 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react';
+import { Breakpoints } from 'components/Breakpoints/Breakpoints';
+import { classBreakpoints } from 'components/Breakpoints/BreakpointInfo';
+import { Runes } from 'components/Runes/Runes'
+import { Header } from 'components/Header/Header';
+import { Navigation } from 'components/Navigation/Navigation';
+import type { TClasses } from 'global.types';
+import styles from './App.module.scss'
+import { Items } from 'components/Items/Items';
 
-function App() {
+const App = () => {
+  const [activeClass, setActiveClass] = useState<TClasses>(classBreakpoints[0].name);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className={styles.layout}>
+      <Navigation onSelectClass={setActiveClass} />
+      <div className={styles.center}>
+        <Header />
+        <Runes />
+        <Breakpoints activeClass={activeClass} onClassChange={setActiveClass} />
+        <Items />
+      </div>
     </div>
-  );
-}
+  )
+};
 
 export default App;

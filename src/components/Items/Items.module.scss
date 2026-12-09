@@ -1,0 +1,13 @@
+.container {
+  border: 0;
+
+  .searchFields {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+
+    .searchElement {
+      width: 410px;
+    }
+  }
+}
